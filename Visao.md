@@ -5,8 +5,9 @@
 > Cópia em Markdown do documento de visão mantido no Claude Docs
 > (<https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB>), na revisão 21.
 > Os três diagramas do original estão aqui como tabelas.
-> Decisões registradas só nesta cópia, depois da revisão 21: fechamento da fase 0
-> (17 de dezembro de 2026). Leve-as também ao original.
+> Decisões registradas só nesta cópia, depois da revisão 21: fechamento da fase 0;
+> conjunto inicial de 31 animações e modelo e esforço por fase (17 de dezembro de 2026).
+> Leve-as também ao original.
 
 ## Visão geral
 
@@ -287,6 +288,59 @@ Sugestão de leitura: lenço de operária, botas de oficina e capa de uniforme s
 - Roda suave a 60 fps, mas segura a pose de impacto por 2 a 4 quadros.
 - Rastros de malha e efeitos fazem o papel dos smear frames do 2D.
 - Lista mínima para a vertical slice: parada, corrida, início e freada, dash no chão e no ar, deslize, pulo (subida, ápice, queda, pouso), 3 a 4 golpes leves, 2 pesados, lançador, 2 aéreos, dano leve e pesado, morte e vitória.
+
+### Animações iniciais
+
+Na fase 1 a protagonista ganhou 31 animações sobre o modelo provisório (`protag.glb`), geradas por código a partir de poses-chave. Elas formam o conjunto inicial e o padrão do projeto: os nomes, os usos e as regras abaixo valem a partir de agora. Na fase 2 as 31 são refeitas no modelo e no esqueleto finais; só depois entram animações novas.
+
+Regras do padrão:
+
+- **Nome:** português, minúsculas, sem acento, palavras separadas por sublinhado (`pulo_duplo`). Golpe no ar começa com `aereo_`. A versão com a outra mão leva o número seguinte da sequência (`corte_2`) ou o sufixo `_esquerdo`.
+- **Marcadores:** todo golpe tem na timeline os marcadores `ativo` (o golpe começa a acertar) e `recuperacao` (deixa de acertar). O jogo estica cada trecho até o startup, o active e o recovery do golpe, então mudar o tempo de um golpe nos dados não exige refazer a animação. A pose no marcador `ativo` é a de contato, a que o hit-stop segura.
+- **Guarda:** golpes, dash, aparar e dano começam e terminam na guarda (a pose de `parada`), para emendar uns nos outros sem salto.
+- **No lugar:** a raiz não se desloca; quem move o corpo é o código (a decisão de root motion segue em aberto).
+- **Ciclo:** `parada`, `corrida` e `queda` repetem em ciclo; as outras tocam uma vez e seguram a última pose.
+- **Ligação com os golpes:** cada golpe diz nos dados qual animação usa (campo `animation`). Golpes parecidos podem dividir a mesma animação.
+
+| Grupo | Animação | Usada em |
+| --- | --- | --- |
+| Movimento | `parada` | Parada no chão |
+| Movimento | `corrida` | Corrida; o ciclo acelera com a velocidade |
+| Movimento | `pulo` | Pulo a partir do chão |
+| Movimento | `pulo_duplo` | Pulo duplo, com salto mortal |
+| Movimento | `queda` | No ar, caindo |
+| Movimento | `pouso` | Tocar o chão sem estar correndo |
+| Movimento | `dash` | Dash no chão e no ar |
+| Movimento | `deslize` | Deslize |
+| Reação | `aparar` | Aparar |
+| Reação | `dano` | Dano recebido |
+| Reação | `morte` | Derrota |
+| Lâminas-ponteiro | `corte_1` | Ponteiro 1 |
+| Lâminas-ponteiro | `corte_2` | Ponteiro 2 |
+| Lâminas-ponteiro | `corte_3` | Ponteiro 3 |
+| Lâminas-ponteiro | `tesoura` | Tesoura (finalizador) |
+| Lâminas-ponteiro | `giro` | Giro do ponteiro (finalizador) |
+| Lâminas-ponteiro | `estocada` | Estocada |
+| Lâminas-ponteiro | `aereo_corte_1` | Aéreo 1 |
+| Lâminas-ponteiro | `aereo_corte_2` | Aéreo 2 |
+| Lâminas-ponteiro | `aereo_corte_3` | Aéreo final (finalizador) |
+| Manoplas de pistão | `soco_1` | Soco 1 |
+| Manoplas de pistão | `soco_2` | Soco 2 |
+| Manoplas de pistão | `pistao` | Pistão (finalizador) e soco carregado |
+| Manoplas de pistão | `pistao_duplo` | Pistão duplo (finalizador) |
+| Manoplas de pistão | `lancador_esquerdo` | Gancho duplo (finalizador) |
+| Manoplas de pistão | `aereo_soco_1` | Aéreo 1 |
+| Manoplas de pistão | `aereo_soco_2` | Aéreo final (finalizador) |
+| As duas armas | `lancador` | Lançadores, estocada lançadora e gancho |
+| As duas armas | `pesado_duplo` | Pesado 1, martelo de ponteiros e bigorna |
+| As duas armas | `batida_chao` | Batida no chão e meteoro |
+| As duas armas | `especial` | Rajada de vapor |
+
+Na fase 2:
+
+1. Refazer as 31 no modelo final, com o esqueleto no perfil humanoide do Godot e os ossos extras de capa, mangas, lenço e cabelo. Os nomes e os marcadores continuam os mesmos, para os golpes seguirem apontando para elas sem mudar os dados.
+2. Quando as animações refeitas entrarem, o gerador de poses (`characters/player/animacoes/gerador/`) deixa de ser a fonte da biblioteca.
+3. Só então fazer as animações novas, começando pelo que falta da lista mínima da vertical slice: início e freada da corrida, ápice do pulo, dash aéreo próprio, dano pesado e vitória, mais o finalizador contextual do inimigo atordoado.
 
 ### Movimentação
 
@@ -622,14 +676,36 @@ Cada fase só avança quando passa pelo seu portão. As fases ainda não têm da
 | Fase | O que entrega | Portão para a próxima |
 | --- | --- | --- |
 | **Fase 0 · Pré-produção** (concluída em 17 de dezembro de 2026) | Documento de visão aprovado pela equipe; plataforma alvo definida; repositório git com LFS | Regras de ouro aprovadas pela equipe |
-| **Fase 1 · Protótipo de gameplay** (greybox, sem arte; etapa atual: código pronto, falta o playtest do portão) | Cápsula com corrida, dash, deslize e pulo; combo leve e pesado; boneco de treino e um inimigo; hit-stop, tremor, flash e som provisórios; uma câmera fixa simples | Bater em cubos já é divertido |
-| **Fase 2 · Teste de arte** | Filtro retrô completo e shader retro\_base; kit modular mínimo de 10 a 15 peças; protagonista modelada, texturizada e animada; uma esquina da praça com luz bakeada e céu | Uma captura de tela que já parece o jogo final |
+| **Fase 1 · Protótipo de gameplay** (greybox, sem arte; etapa atual: código pronto, falta o playtest do portão) | Cápsula com corrida, dash, deslize e pulo; combo leve e pesado; boneco de treino e um inimigo; hit-stop, tremor, flash e som provisórios; uma câmera fixa simples; as 31 animações iniciais no modelo provisório | Bater em cubos já é divertido |
+| **Fase 2 · Teste de arte** | Filtro retrô completo e shader retro\_base; kit modular mínimo de 10 a 15 peças; protagonista modelada, texturizada e animada, com as 31 animações iniciais refeitas no modelo final; uma esquina da praça com luz bakeada e céu | Uma captura de tela que já parece o jogo final |
 | **Fase 3 · Câmera e fases** | Diretor de câmera com zonas, trilho, arena fixa e revelação; ArenaManager com ondas; greybox de um trecho com duas arenas e uma travessia | O trecho inteiro joga bem sem a câmera atrapalhar |
 | **Fase 4 · Vertical slice** | 10 a 15 minutos com arte final, arma escolhida, três inimigos e um elite ou minichefe; uma faixa de música adaptativa, HUD completo e game feel polido | Jogadores de fora acham divertido, legível e bonito |
 | **Fase 5 · Produção** | Kits, fases, inimigos e chefes em escala; progressão, história e níveis de dificuldade | O jogo completo, do início ao fim |
 | **Fase 6 · Polimento e lançamento** | Desempenho, acessibilidade e idiomas; testes com jogadores e build final | — |
 
 O portão da fase 1 é o mais importante: se o combate não diverte com cubos, nenhuma arte vai salvá-lo.
+
+### Modelo e esforço por fase
+
+Qual modelo do Claude e qual nível de esforço (effort) rendem mais em cada fase, para quem usa o Claude no projeto pelo Claude Code ou pela API, onde os dois se escolhem. O esforço regula quanto o modelo raciocina antes de agir: mais esforço resolve problemas mais difíceis, mas gasta mais tokens e demora mais. Os níveis, do menor ao maior, são `low`, `medium`, `high`, `xhigh` e `max`.
+
+A regra é usar o menor nível que entrega a tarefa pronta, contando o custo por tarefa concluída, não por mensagem: uma resposta barata que precisa de três tentativas sai mais cara que uma certa de primeira.
+
+| Fase | Trabalho principal | Tarefas leves | Por quê |
+| --- | --- | --- | --- |
+| **Fase 0 · Pré-produção** | Opus 5.5 · `high` | Sonnet 5.5 · `medium` | O documento de visão e as decisões amarram todo o resto; pesquisar referências é leve |
+| **Fase 1 · Protótipo de gameplay** | Opus 5.5 · `xhigh` | Sonnet 5.5 · `medium` | Máquinas de estado, hit-stop, IK das animações e cenas editadas à mão têm armadilhas sutis; ajustar números de golpe é leve |
+| **Fase 2 · Teste de arte** | Opus 5.5 · `high` | Sonnet 5.5 · `medium` | Shaders, pipeline de importação, as 31 animações refeitas e a avaliação de capturas contra as regras de arte; os prompts de arte seguem o cabeçalho padrão |
+| **Fase 3 · Câmera e fases** | Opus 5.5 · `xhigh` | Sonnet 5.5 · `medium` | O diretor de câmera mistura matemática 3D e direção, e o erro só aparece jogando; montar o greybox das fases é repetitivo |
+| **Fase 4 · Vertical slice** | Fable 5.2 · `high` | Opus 5.5 · `high` | Integrar todos os sistemas e caçar bugs entre eles é trabalho longo e difícil, o caso do modelo mais capaz; o resto continua no Opus |
+| **Fase 5 · Produção** | Sonnet 5.5 · `medium` | Haiku 5.5 · `low` | Inimigos, fases e dados em escala seguem padrões já prontos; checagens e conversões em massa saem baratas no Haiku. Sistemas novos (progressão, dificuldade) voltam ao Opus 5.5 · `high` |
+| **Fase 6 · Polimento e lançamento** | Opus 5.5 · `xhigh` | Haiku 5.5 · `low` | Desempenho e bugs raros pedem investigação funda; triar relatos de playtest é volume simples. Traduções ficam no Sonnet 5.5 · `medium` |
+
+- **Custo relativo:** na API, por milhão de tokens de entrada e de saída, em dezembro de 2026: Fable 5.2, US$ 8 e US$ 40; Opus 5.5, US$ 4 e US$ 20; Sonnet 5.5, US$ 2 e US$ 10; Haiku 5.5, US$ 0,10 e US$ 0,50.
+- **Quando subir:** se uma tarefa falha duas vezes no nível recomendado, suba um nível de esforço antes de trocar de modelo. `max` só quando acertar importa mais que tempo e custo.
+- **Opus 5.5 começa em `medium`:** escolha o nível explicitamente, senão o trabalho principal roda abaixo do recomendado.
+- **Fable 5.2:** acima de `high` o ganho é irregular. Numa tarefa difícil ele pode trabalhar vários minutos seguidos, então entregue a tarefa inteira de uma vez.
+- **Revisão:** refaçam esta tabela quando sair um modelo novo ou quando uma fase mostrar, na prática, que outro par rende mais.
 
 ### Próximos passos
 
@@ -645,6 +721,7 @@ O que dá para começar agora, na ordem.
 - [x] Montar a primeira câmera fixa e uma zona de troca de câmera
 - [x] Prototipar o SubViewport de 640×360 com o shader retro\_post
 - [x] Escolher as duas armas que vão para o protótipo (lâminas-ponteiro e manoplas de pistão)
+- [x] Criar as 31 animações iniciais da protagonista no modelo provisório (geradas por código)
 - [ ] Playtest com controle: o portão da fase 1
 - [ ] Fechar no playtest as decisões em aberto com prazo na fase 1
 
