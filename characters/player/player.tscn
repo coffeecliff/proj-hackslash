@@ -11,49 +11,30 @@
 [ext_resource type="AudioStream" uid="uid://cc48slt61nl40" path="res://assets/audio/sfx/land.wav" id="9_land"]
 [ext_resource type="AudioStream" uid="uid://cupy6700heogd" path="res://assets/audio/sfx/parry.wav" id="10_parry"]
 [ext_resource type="Script" uid="uid://dwevr61b1xykv" path="res://combat/weapon_data.gd" id="11_weapon"]
+[ext_resource type="PackedScene" uid="uid://bms2ul4inacsy" path="res://characters/player/protag.glb" id="12_protag"]
 
 [sub_resource type="CapsuleShape3D" id="body_shape"]
 resource_local_to_scene = true
 radius = 0.35
 height = 1.5
 
-[sub_resource type="StandardMaterial3D" id="mat_capa"]
-albedo_color = Color(0.1, 0.13, 0.3, 1)
+[sub_resource type="StandardMaterial3D" id="mat_cinto"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
 
-[sub_resource type="CapsuleMesh" id="mesh_corpo"]
-material = SubResource("mat_capa")
-radius = 0.3
-height = 0.95
-radial_segments = 8
-rings = 2
+[sub_resource type="StandardMaterial3D" id="mat_corpo"]
+albedo_color = Color(0.16, 0.13, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_lenco"]
+albedo_color = Color(0.95, 0.06, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_capa"]
+albedo_color = Color(0.16, 0.22, 0.42, 1)
 
 [sub_resource type="StandardMaterial3D" id="mat_cabelo"]
 albedo_color = Color(0.06, 0.06, 0.08, 1)
 
-[sub_resource type="SphereMesh" id="mesh_cabeca"]
-material = SubResource("mat_cabelo")
-radius = 0.32
-height = 0.6
-radial_segments = 8
-rings = 4
-
-[sub_resource type="StandardMaterial3D" id="mat_vermelho"]
-albedo_color = Color(0.95, 0.06, 0.08, 1)
-
-[sub_resource type="BoxMesh" id="mesh_bandana"]
-material = SubResource("mat_vermelho")
-size = Vector3(0.62, 0.12, 0.62)
-
-[sub_resource type="BoxMesh" id="mesh_lenco"]
-material = SubResource("mat_vermelho")
-size = Vector3(0.36, 0.2, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="mat_bota"]
-albedo_color = Color(0.3, 0.18, 0.1, 1)
-
-[sub_resource type="BoxMesh" id="mesh_bota"]
-material = SubResource("mat_bota")
-size = Vector3(0.22, 0.24, 0.4)
+[sub_resource type="StandardMaterial3D" id="mat_pele"]
+albedo_color = Color(0.95, 0.78, 0.66, 1)
 
 [sub_resource type="CapsuleShape3D" id="hurt_shape"]
 radius = 0.4
@@ -78,29 +59,8 @@ shape = SubResource("body_shape")
 
 [node name="Visual" type="Node3D" parent="Facing" unique_id=1772849183]
 
-[node name="Corpo" type="MeshInstance3D" parent="Facing/Visual" unique_id=113223789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
-mesh = SubResource("mesh_corpo")
-
-[node name="Cabeca" type="MeshInstance3D" parent="Facing/Visual" unique_id=1818991623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
-mesh = SubResource("mesh_cabeca")
-
-[node name="Bandana" type="MeshInstance3D" parent="Facing/Visual" unique_id=1237210611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
-mesh = SubResource("mesh_bandana")
-
-[node name="Lenco" type="MeshInstance3D" parent="Facing/Visual" unique_id=230560231]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.2)
-mesh = SubResource("mesh_lenco")
-
-[node name="BotaEsquerda" type="MeshInstance3D" parent="Facing/Visual" unique_id=19585629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.12, -0.05)
-mesh = SubResource("mesh_bota")
-
-[node name="BotaDireita" type="MeshInstance3D" parent="Facing/Visual" unique_id=226014043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.12, -0.05)
-mesh = SubResource("mesh_bota")
+[node name="Modelo" parent="Facing/Visual" instance=ExtResource("12_protag")]
+transform = Transform3D(-0.16, 0, 0, 0, 0.16, 0, 0, 0, -0.16, 0, 0, 0)
 
 [node name="Hitbox" type="Node3D" parent="Facing" unique_id=938091596]
 script = ExtResource("2_hitbox")
@@ -115,3 +75,23 @@ shape = SubResource("hurt_shape")
 [node name="BlobShadow" type="MeshInstance3D" parent="." unique_id=2092184622]
 script = ExtResource("4_shadow")
 radius = 0.4
+
+[node name="belt" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("mat_cinto")
+
+[node name="body" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="1"]
+surface_material_override/0 = SubResource("mat_corpo")
+
+[node name="bow" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="2"]
+surface_material_override/0 = SubResource("mat_lenco")
+
+[node name="coat" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="3"]
+surface_material_override/0 = SubResource("mat_capa")
+
+[node name="hair" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="4"]
+surface_material_override/0 = SubResource("mat_cabelo")
+
+[node name="head" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="5"]
+surface_material_override/0 = SubResource("mat_pele")
+
+[editable path="Facing/Visual/Modelo"]

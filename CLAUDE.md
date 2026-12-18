@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Hack and slash 3D steampunk em **Godot 4.8** (Forward+, física Jolt, D3D12 no Windows), feito por uma equipe brasileira: responda e escreva comentários em **pt-BR**. Identificadores de código em inglês; comentários de documentação (`##`), nomes de ações do Input Map, de nós da cena, de camadas de física, de arquivos de recurso e textos de interface em português. `.editorconfig`/`.gitattributes`: UTF-8, fim de linha LF. `.godot/` é ignorada.
 
-O documento de visão (regras de ouro, direção de arte, game feel, câmera, roadmap, decisões em aberto) é a referência obrigatória para todo código, asset e design: https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB (Claude Docs, leia com as ferramentas de docs). Imagens de referência em `docs/referencias/` (pasta ignorada pelo Godot via `.gdignore`). Resumo das regras inegociáveis:
+O documento de visão (regras de ouro, direção de arte, game feel, câmera, roadmap, decisões em aberto) é a referência obrigatória para todo código, asset e design: `Visao.md`, na raiz do repositório. Ele é uma cópia em Markdown do original no Claude Docs (https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB), que nem toda conta da equipe consegue abrir; leia sempre a cópia do repositório e, quando o original mudar, atualize-a. Imagens de referência em `docs/referencias/` (pasta ignorada pelo Godot via `.gdignore`). Resumo das regras inegociáveis:
 
 - Low poly moderno no padrão visual de Ultrakill, texturas pequenas com filtro nearest, filtro de tela retrô ajustável.
 - Câmera fixa/de trilho dirigida pela equipe (God of War 1–3). Nunca over-the-shoulder; o jogador não gira a câmera.
