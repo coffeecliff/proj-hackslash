@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="2_slam"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/swing_heavy.wav" id="3_swing_heavy"]
+
+[resource]
+script = ExtResource("1_attack")
+display_name = "Rajada de vapor (especial)"
+kind = 4
+startup = 0.15
+active = 0.15
+recovery = 0.35
+is_finisher = true
+lunge_distance = 0.0
+hitbox_size = Vector3(5.0, 2.2, 5.0)
+hitbox_offset = Vector3(0.0, 1.0, 0.0)
+damage = 25.0
+stun = 40.0
+knockback = 10.0
+launch = 7.0
+wall_bounce = true
+energy_gain = 0.0
+global_hitstop = true
+hitstop = 0.15
+shake_amount = 0.1
+shake_time = 0.3
+flash_time = 0.1
+camera_trauma = 0.6
+fov_kick = 4.0
+spark_count = 28
+debris_count = 8
+impact_light = 6.0
+rumble_weak = 0.8
+rumble_strong = 1.0
+rumble_time = 0.3
+swing_sound = ExtResource("3_swing_heavy")
+hit_sound = ExtResource("2_slam")

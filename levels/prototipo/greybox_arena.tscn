@@ -1,0 +1,501 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/prototipo/greybox_arena.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://characters/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://characters/enemies/grunt.tscn" id="3_grunt"]
+[ext_resource type="PackedScene" path="res://characters/enemies/training_dummy.tscn" id="4_dummy"]
+[ext_resource type="Script" path="res://camera/camera_rig.gd" id="5_rig"]
+[ext_resource type="Script" path="res://camera/virtual_camera.gd" id="6_vcam"]
+[ext_resource type="Script" path="res://camera/camera_zone.gd" id="7_zone"]
+[ext_resource type="Script" path="res://levels/checkpoint.gd" id="8_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/texturas/greybox_grid.png" id="9_grid"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+albedo_texture = ExtResource("9_grid")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_clara"]
+albedo_color = Color(0.82, 0.78, 0.68, 1)
+albedo_texture = ExtResource("9_grid")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_tijolo"]
+albedo_color = Color(0.45, 0.27, 0.2, 1)
+albedo_texture = ExtResource("9_grid")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_ferro"]
+albedo_color = Color(0.24, 0.25, 0.28, 1)
+albedo_texture = ExtResource("9_grid")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_latao"]
+albedo_color = Color(0.78, 0.6, 0.28, 1)
+albedo_texture = ExtResource("9_grid")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_silhueta"]
+albedo_color = Color(0.3, 0.34, 0.4, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.09, 0.24, 0.3, 1)
+sky_horizon_color = Color(0.95, 0.66, 0.38, 1)
+ground_bottom_color = Color(0.07, 0.1, 0.13, 1)
+ground_horizon_color = Color(0.85, 0.55, 0.35, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+glow_enabled = true
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.85, 0.62, 0.42, 1)
+fog_density = 0.0025
+fog_sky_affect = 0.2
+
+[sub_resource type="BoxShape3D" id="shape_zona_ponte"]
+size = Vector3(8, 10, 21.5)
+
+[sub_resource type="BoxShape3D" id="shape_zona_plataforma"]
+size = Vector3(16, 10, 13)
+
+[sub_resource type="BoxShape3D" id="shape_checkpoint"]
+size = Vector3(4, 3, 1)
+
+[node name="GreyboxArena" type="Node3D"]
+script = ExtResource("1_level")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.78087, 0.42714, -0.45584, 0, 0.7297, 0.68376, 0.6247, -0.53393, 0.5698, -20, 30, 25)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.3
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Geometria" type="Node3D" parent="."]
+
+[node name="PisoPraca" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(24, 1, 24)
+material = SubResource("mat_pedra")
+
+[node name="ParedeOeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 24)
+material = SubResource("mat_tijolo")
+
+[node name="ParedeLeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 2, 0)
+use_collision = true
+size = Vector3(1, 4, 24)
+material = SubResource("mat_tijolo")
+
+[node name="MuretaSul" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12.5)
+use_collision = true
+size = Vector3(26, 1, 1)
+material = SubResource("mat_tijolo")
+
+[node name="ParedeNorteA" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 2, -12.5)
+use_collision = true
+size = Vector3(10.5, 4, 1)
+material = SubResource("mat_tijolo")
+
+[node name="ParedeNorteB" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 2, -12.5)
+use_collision = true
+size = Vector3(10.5, 4, 1)
+material = SubResource("mat_tijolo")
+
+[node name="Pilar1" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, -7)
+use_collision = true
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("mat_pedra_clara")
+
+[node name="Capitel1" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.2, -7)
+use_collision = true
+size = Vector3(1.8, 0.4, 1.8)
+material = SubResource("mat_latao")
+
+[node name="Pilar2" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, -7)
+use_collision = true
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("mat_pedra_clara")
+
+[node name="Capitel2" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.2, -7)
+use_collision = true
+size = Vector3(1.8, 0.4, 1.8)
+material = SubResource("mat_latao")
+
+[node name="Pilar3" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, 7)
+use_collision = true
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("mat_pedra_clara")
+
+[node name="Capitel3" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.2, 7)
+use_collision = true
+size = Vector3(1.8, 0.4, 1.8)
+material = SubResource("mat_latao")
+
+[node name="Pilar4" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 7)
+use_collision = true
+size = Vector3(1.4, 4, 1.4)
+material = SubResource("mat_pedra_clara")
+
+[node name="Capitel4" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.2, 7)
+use_collision = true
+size = Vector3(1.8, 0.4, 1.8)
+material = SubResource("mat_latao")
+
+[node name="FonteBase" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+use_collision = true
+radius = 1.6
+height = 0.8
+sides = 12
+material = SubResource("mat_pedra_clara")
+
+[node name="FonteColuna" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+use_collision = true
+radius = 0.25
+height = 1.2
+sides = 8
+material = SubResource("mat_latao")
+
+[node name="FonteAnel" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+use_collision = true
+radius = 0.7
+height = 0.12
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="PonteA" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -16)
+use_collision = true
+size = Vector3(4, 1, 8)
+material = SubResource("mat_ferro")
+
+[node name="BarraDeslize" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -16)
+use_collision = true
+size = Vector3(4, 0.7, 0.5)
+material = SubResource("mat_latao")
+
+[node name="PosteBarraA" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.8, -16)
+use_collision = true
+size = Vector3(0.3, 1.6, 0.3)
+material = SubResource("mat_ferro")
+
+[node name="PosteBarraB" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0.8, -16)
+use_collision = true
+size = Vector3(0.3, 1.6, 0.3)
+material = SubResource("mat_ferro")
+
+[node name="GradeA_Oeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.5, -16)
+use_collision = true
+size = Vector3(0.3, 1, 8)
+material = SubResource("mat_ferro")
+
+[node name="GradeA_Leste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0.5, -16)
+use_collision = true
+size = Vector3(0.3, 1, 8)
+material = SubResource("mat_ferro")
+
+[node name="PonteB" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -26.5)
+use_collision = true
+size = Vector3(4, 1, 7)
+material = SubResource("mat_ferro")
+
+[node name="GradeB_Oeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.5, -26.5)
+use_collision = true
+size = Vector3(0.3, 1, 7)
+material = SubResource("mat_ferro")
+
+[node name="GradeB_Leste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0.5, -26.5)
+use_collision = true
+size = Vector3(0.3, 1, 7)
+material = SubResource("mat_ferro")
+
+[node name="Degrau1" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -31)
+use_collision = true
+size = Vector3(4, 2, 2)
+material = SubResource("mat_pedra")
+
+[node name="Degrau2" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -33)
+use_collision = true
+size = Vector3(4, 3, 2)
+material = SubResource("mat_pedra")
+
+[node name="Plataforma" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -40)
+use_collision = true
+size = Vector3(14, 2, 12)
+material = SubResource("mat_pedra")
+
+[node name="GradilOeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.15, 2.4, -40)
+use_collision = true
+size = Vector3(0.3, 0.8, 12)
+material = SubResource("mat_ferro")
+
+[node name="GradilLeste" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 2.4, -40)
+use_collision = true
+size = Vector3(0.3, 0.8, 12)
+material = SubResource("mat_ferro")
+
+[node name="GradilNorte" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -46.15)
+use_collision = true
+size = Vector3(14.6, 0.8, 0.3)
+material = SubResource("mat_ferro")
+
+[node name="GradilSulA" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.4, -34.15)
+use_collision = true
+size = Vector3(5, 0.8, 0.3)
+material = SubResource("mat_ferro")
+
+[node name="GradilSulB" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.4, -34.15)
+use_collision = true
+size = Vector3(5, 0.8, 0.3)
+material = SubResource("mat_ferro")
+
+[node name="Caldeira" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.5, -43)
+use_collision = true
+size = Vector3(2, 3, 2)
+material = SubResource("mat_ferro")
+
+[node name="Chamine" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6.5, -43)
+use_collision = true
+radius = 0.4
+height = 3
+sides = 8
+material = SubResource("mat_ferro")
+
+[node name="Torre1" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -60)
+use_collision = true
+size = Vector3(6, 40, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula1" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 21.5, -60)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Torre2" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 7.5, -75)
+use_collision = true
+size = Vector3(6, 55, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula2" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 36.5, -75)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Torre3" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4, -70)
+use_collision = true
+size = Vector3(6, 48, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula3" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 29.5, -70)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Torre4" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2, -55)
+use_collision = true
+size = Vector3(6, 36, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula4" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 17.5, -55)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Torre5" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, -5, -20)
+use_collision = true
+size = Vector3(6, 30, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula5" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 11.5, -20)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Torre6" type="CSGBox3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -3, -15)
+use_collision = true
+size = Vector3(6, 34, 6)
+material = SubResource("mat_silhueta")
+
+[node name="Cupula6" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 15.5, -15)
+use_collision = true
+radius = 3.2
+height = 3
+sides = 12
+material = SubResource("mat_latao")
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="CamPraca" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.83205, 0.5547, 0, -0.5547, 0.83205, 0, 10, 14)
+script = ExtResource("6_vcam")
+fov = 55.0
+follow_weight = 0.35
+track_weight = 0.35
+blend_time = 0.8
+
+[node name="CamPonte" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0, -0.37863, 0.92555, 0, 0.92555, 0.37863, -1, 0, 0, 11, 5, -24)
+script = ExtResource("6_vcam")
+fov = 50.0
+follow_weight = 1.0
+follow_vertical = 0.5
+track_weight = 0.0
+blend_time = 1.0
+priority = 1
+
+[node name="CamPlataforma" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.76339, 0.64594, 0, -0.64594, 0.76339, 0, 13, -27)
+script = ExtResource("6_vcam")
+fov = 55.0
+follow_weight = 0.3
+track_weight = 0.35
+blend_time = 1.0
+priority = 2
+ground_height = 2.0
+
+[node name="CameraRig" type="Camera3D" parent="." node_paths=PackedStringArray("default_camera")]
+transform = Transform3D(1, 0, 0, 0, 0.83205, 0.5547, 0, -0.5547, 0.83205, 0, 10, 14)
+script = ExtResource("5_rig")
+current = true
+fov = 55.0
+default_camera = NodePath("../Cameras/CamPraca")
+
+[node name="ZonasCamera" type="Node3D" parent="."]
+
+[node name="ZonaPonte" type="Area3D" parent="ZonasCamera" node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -22.75)
+script = ExtResource("7_zone")
+camera = NodePath("../../Cameras/CamPonte")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZonasCamera/ZonaPonte"]
+shape = SubResource("shape_zona_ponte")
+
+[node name="ZonaPlataforma" type="Area3D" parent="ZonasCamera" node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -40)
+script = ExtResource("7_zone")
+camera = NodePath("../../Cameras/CamPlataforma")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZonasCamera/ZonaPlataforma"]
+shape = SubResource("shape_zona_plataforma")
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="CheckpointPonte" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -25)
+script = ExtResource("8_checkpoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/CheckpointPonte"]
+shape = SubResource("shape_checkpoint")
+
+[node name="CheckpointPlataforma" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -36)
+script = ExtResource("8_checkpoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/CheckpointPlataforma"]
+shape = SubResource("shape_checkpoint")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Inimigos" type="Node3D" parent="."]
+
+[node name="BonecoDeTreino" parent="Inimigos" instance=ExtResource("4_dummy")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, -5, 0, 4)
+
+[node name="AutomatoPraca1" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, -4, 0, -6)
+
+[node name="AutomatoPraca2" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 4, 0, -6)
+
+[node name="AutomatoPraca3" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 0, 0, -9)
+
+[node name="AutomatoPlataforma1" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, -3, 2, -41)
+
+[node name="AutomatoPlataforma2" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 3, 2, -41)
+
+[node name="AutomatoPlataforma3" parent="Inimigos" instance=ExtResource("3_grunt")]
+transform = Transform3D(-1, 0, 1.2246e-16, 0, 1, 0, -1.2246e-16, 0, -1, 0, 2, -44)

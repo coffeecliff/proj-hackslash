@@ -1,0 +1,330 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_heavy.wav" id="2_hit_heavy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_light.wav" id="3_hit_light"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slam.wav" id="4_slam"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/swing.wav" id="5_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/swing_heavy.wav" id="6_swing_heavy"]
+[ext_resource type="Script" path="res://combat/weapon_data.gd" id="90_weapon"]
+[ext_resource type="Resource" path="res://combat/ataques/especial_vapor.tres" id="91_special"]
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_attack")
+display_name = "Tesoura (finalizador)"
+startup = 0.1
+active = 0.1
+recovery = 0.32
+is_finisher = true
+hitbox_size = Vector3(2.2, 1.3, 1.8)
+damage = 16.0
+stun = 15.0
+knockback = 7.0
+wall_bounce = true
+energy_gain = 8.0
+hitstop = 0.09
+camera_trauma = 0.3
+fov_kick = 2.0
+spark_count = 12
+debris_count = 3
+impact_light = 3.0
+rumble_weak = 0.4
+rumble_strong = 0.5
+rumble_time = 0.15
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_attack")
+display_name = "Ponteiro 3"
+damage = 9.0
+lunge_distance = 0.7
+next_light = SubResource("L4")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="X1"]
+script = ExtResource("1_attack")
+display_name = "Giro do ponteiro (finalizador)"
+startup = 0.1
+active = 0.14
+recovery = 0.32
+is_finisher = true
+lunge_distance = 0.3
+hitbox_size = Vector3(3.4, 1.4, 3.4)
+hitbox_offset = Vector3(0.0, 0.9, 0.2)
+damage = 14.0
+stun = 15.0
+knockback = 6.0
+wall_bounce = true
+energy_gain = 8.0
+hitstop = 0.1
+camera_trauma = 0.35
+fov_kick = 2.0
+spark_count = 14
+debris_count = 3
+impact_light = 3.0
+rumble_weak = 0.4
+rumble_strong = 0.6
+rumble_time = 0.15
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_attack")
+display_name = "Ponteiro 2"
+lunge_distance = 0.7
+next_light = SubResource("L3")
+next_heavy = SubResource("X1")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="P2"]
+script = ExtResource("1_attack")
+display_name = "Estocada lançadora (finalizador)"
+startup = 0.1
+active = 0.1
+recovery = 0.3
+is_finisher = true
+lunge_distance = 1.0
+damage = 12.0
+stun = 15.0
+knockback = 2.0
+launch = 10.0
+energy_gain = 8.0
+hitstop = 0.09
+camera_trauma = 0.25
+fov_kick = 1.5
+spark_count = 10
+debris_count = 0
+impact_light = 2.5
+rumble_weak = 0.3
+rumble_strong = 0.4
+rumble_time = 0.12
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="P1"]
+script = ExtResource("1_attack")
+display_name = "Estocada"
+startup = 0.09
+active = 0.08
+recovery = 0.2
+lunge_distance = 2.2
+hitbox_size = Vector3(1.2, 1.2, 2.2)
+hitbox_offset = Vector3(0.0, 0.9, 1.2)
+damage = 10.0
+stun = 10.0
+knockback = 3.5
+hitstop = 0.06
+spark_count = 6
+next_light = SubResource("P2")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_attack")
+display_name = "Ponteiro 1"
+lunge_distance = 0.7
+next_light = SubResource("L2")
+next_light_after_pause = SubResource("P1")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="H2"]
+script = ExtResource("1_attack")
+display_name = "Martelo de ponteiros (finalizador)"
+startup = 0.18
+active = 0.1
+recovery = 0.35
+is_finisher = true
+lunge_distance = 1.2
+hitbox_size = Vector3(2.4, 1.4, 2.0)
+damage = 22.0
+stun = 25.0
+knockback = 9.0
+wall_bounce = true
+energy_gain = 10.0
+hitstop = 0.11
+camera_trauma = 0.45
+fov_kick = 3.0
+spark_count = 16
+debris_count = 5
+impact_light = 4.0
+rumble_weak = 0.5
+rumble_strong = 0.8
+rumble_time = 0.2
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="H1"]
+script = ExtResource("1_attack")
+display_name = "Pesado 1"
+startup = 0.15
+active = 0.1
+recovery = 0.3
+lunge_distance = 1.0
+hitbox_size = Vector3(2.2, 1.3, 1.8)
+damage = 15.0
+stun = 18.0
+knockback = 5.0
+energy_gain = 6.0
+next_heavy = SubResource("H2")
+hitstop = 0.08
+camera_trauma = 0.25
+fov_kick = 2.0
+spark_count = 10
+debris_count = 2
+impact_light = 2.5
+rumble_weak = 0.3
+rumble_strong = 0.5
+rumble_time = 0.12
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="LA"]
+script = ExtResource("1_attack")
+display_name = "Lançador"
+kind = 2
+startup = 0.05
+active = 0.1
+recovery = 0.25
+lunge_distance = 0.5
+hitbox_size = Vector3(1.8, 1.8, 1.6)
+hitbox_offset = Vector3(0.0, 1.1, 0.8)
+damage = 10.0
+stun = 12.0
+knockback = 1.0
+launch = 10.0
+energy_gain = 6.0
+hitstop = 0.07
+camera_trauma = 0.15
+fov_kick = 1.0
+spark_count = 8
+debris_count = 0
+impact_light = 2.0
+rumble_weak = 0.3
+rumble_strong = 0.3
+rumble_time = 0.1
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="A3"]
+script = ExtResource("1_attack")
+display_name = "Aéreo final (finalizador)"
+kind = 1
+startup = 0.08
+active = 0.1
+recovery = 0.25
+is_finisher = true
+lunge_distance = 0.4
+hitbox_size = Vector3(2.0, 1.8, 1.8)
+hitbox_offset = Vector3(0.0, 0.8, 0.9)
+damage = 12.0
+stun = 12.0
+knockback = 7.0
+launch = -12.0
+energy_gain = 8.0
+hitstop = 0.09
+camera_trauma = 0.3
+fov_kick = 2.0
+spark_count = 12
+debris_count = 2
+impact_light = 3.0
+rumble_weak = 0.4
+rumble_strong = 0.5
+rumble_time = 0.12
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("2_hit_heavy")
+
+[sub_resource type="Resource" id="A2"]
+script = ExtResource("1_attack")
+display_name = "Aéreo 2"
+kind = 1
+startup = 0.05
+recovery = 0.16
+lunge_distance = 0.3
+hitbox_size = Vector3(2.0, 1.8, 1.8)
+hitbox_offset = Vector3(0.0, 0.8, 0.9)
+knockback = 1.0
+launch = 3.5
+next_light = SubResource("A3")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="A1"]
+script = ExtResource("1_attack")
+display_name = "Aéreo 1"
+kind = 1
+startup = 0.05
+recovery = 0.16
+lunge_distance = 0.3
+hitbox_size = Vector3(2.0, 1.8, 1.8)
+hitbox_offset = Vector3(0.0, 0.8, 0.9)
+knockback = 1.0
+launch = 3.5
+next_light = SubResource("A2")
+swing_sound = ExtResource("5_swing")
+hit_sound = ExtResource("3_hit_light")
+
+[sub_resource type="Resource" id="SL"]
+script = ExtResource("1_attack")
+display_name = "Batida no chão"
+kind = 3
+startup = 0.12
+active = 0.12
+recovery = 0.25
+is_finisher = true
+lunge_distance = 0.0
+hitbox_size = Vector3(3.4, 1.4, 3.4)
+hitbox_offset = Vector3(0.0, 0.5, 0.0)
+damage = 18.0
+stun = 20.0
+knockback = 5.0
+launch = 7.0
+energy_gain = 8.0
+swing_sound = ExtResource("6_swing_heavy")
+hit_sound = ExtResource("4_slam")
+hitstop = 0.1
+camera_trauma = 0.45
+fov_kick = 3.0
+spark_count = 16
+debris_count = 6
+impact_light = 4.0
+rumble_weak = 0.5
+rumble_strong = 0.8
+rumble_time = 0.2
+shake_amount = 0.06
+shake_time = 0.2
+flash_time = 0.08
+
+[resource]
+script = ExtResource("90_weapon")
+display_name = "Lâminas-ponteiro"
+light_start = SubResource("L1")
+heavy_start = SubResource("H1")
+launcher = SubResource("LA")
+air_light_start = SubResource("A1")
+air_heavy = SubResource("SL")
+special = ExtResource("91_special")

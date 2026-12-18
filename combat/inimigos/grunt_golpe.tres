@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hurt.wav" id="2_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/swing.wav" id="3_swing"]
+
+[resource]
+script = ExtResource("1_attack")
+display_name = "Golpe do autômato"
+startup = 0.08
+active = 0.12
+recovery = 0.3
+lunge_distance = 1.2
+hitbox_size = Vector3(1.4, 1.2, 1.4)
+hitbox_offset = Vector3(0.0, 0.9, 0.8)
+damage = 12.0
+stun = 0.0
+knockback = 6.0
+launch = 3.0
+energy_gain = 0.0
+hitstop = 0.06
+shake_amount = 0.04
+shake_time = 0.15
+flash_time = 0.08
+camera_trauma = 0.3
+spark_count = 8
+impact_light = 1.5
+rumble_weak = 0.5
+rumble_strong = 0.6
+rumble_time = 0.15
+swing_sound = ExtResource("3_swing")
+hit_sound = ExtResource("2_hurt")
