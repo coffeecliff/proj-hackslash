@@ -1,37 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cj0oba0psrbw0"]
 
-[ext_resource type="Script" path="res://characters/player/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://combat/hitbox.gd" id="2_hitbox"]
-[ext_resource type="Script" path="res://combat/hurtbox.gd" id="3_hurtbox"]
-[ext_resource type="Script" path="res://vfx/blob_shadow.gd" id="4_shadow"]
-[ext_resource type="Resource" path="res://combat/armas/laminas_ponteiro.tres" id="5_laminas"]
-[ext_resource type="Resource" path="res://combat/armas/manoplas_pistao.tres" id="6_manoplas"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.wav" id="7_jump"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/dash.wav" id="8_dash"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/land.wav" id="9_land"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/parry.wav" id="10_parry"]
-[ext_resource type="Script" path="res://combat/weapon_data.gd" id="11_weapon"]
+[ext_resource type="Script" uid="uid://c8k3cifiban0g" path="res://characters/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://hvgenvwe32ik" path="res://combat/hitbox.gd" id="2_hitbox"]
+[ext_resource type="Script" uid="uid://cdmxukyelc3dq" path="res://combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://nya4hddc8hv0" path="res://vfx/blob_shadow.gd" id="4_shadow"]
+[ext_resource type="Resource" uid="uid://w5p80ri0h6ek" path="res://combat/armas/laminas_ponteiro.tres" id="5_laminas"]
+[ext_resource type="Resource" uid="uid://vpd3ey01wvl1" path="res://combat/armas/manoplas_pistao.tres" id="6_manoplas"]
+[ext_resource type="AudioStream" uid="uid://da6ljq430ulsq" path="res://assets/audio/sfx/jump.wav" id="7_jump"]
+[ext_resource type="AudioStream" uid="uid://clnisloeo5g37" path="res://assets/audio/sfx/dash.wav" id="8_dash"]
+[ext_resource type="AudioStream" uid="uid://cc48slt61nl40" path="res://assets/audio/sfx/land.wav" id="9_land"]
+[ext_resource type="AudioStream" uid="uid://cupy6700heogd" path="res://assets/audio/sfx/parry.wav" id="10_parry"]
+[ext_resource type="Script" uid="uid://dwevr61b1xykv" path="res://combat/weapon_data.gd" id="11_weapon"]
 
 [sub_resource type="CapsuleShape3D" id="body_shape"]
 resource_local_to_scene = true
 radius = 0.35
 height = 1.5
 
-[sub_resource type="CapsuleShape3D" id="hurt_shape"]
-radius = 0.4
-height = 1.5
-
 [sub_resource type="StandardMaterial3D" id="mat_capa"]
 albedo_color = Color(0.1, 0.13, 0.3, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_cabelo"]
-albedo_color = Color(0.06, 0.06, 0.08, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_vermelho"]
-albedo_color = Color(0.95, 0.06, 0.08, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_bota"]
-albedo_color = Color(0.3, 0.18, 0.1, 1)
 
 [sub_resource type="CapsuleMesh" id="mesh_corpo"]
 material = SubResource("mat_capa")
@@ -40,12 +27,18 @@ height = 0.95
 radial_segments = 8
 rings = 2
 
+[sub_resource type="StandardMaterial3D" id="mat_cabelo"]
+albedo_color = Color(0.06, 0.06, 0.08, 1)
+
 [sub_resource type="SphereMesh" id="mesh_cabeca"]
 material = SubResource("mat_cabelo")
 radius = 0.32
 height = 0.6
 radial_segments = 8
 rings = 4
+
+[sub_resource type="StandardMaterial3D" id="mat_vermelho"]
+albedo_color = Color(0.95, 0.06, 0.08, 1)
 
 [sub_resource type="BoxMesh" id="mesh_bandana"]
 material = SubResource("mat_vermelho")
@@ -55,11 +48,18 @@ size = Vector3(0.62, 0.12, 0.62)
 material = SubResource("mat_vermelho")
 size = Vector3(0.36, 0.2, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="mat_bota"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+
 [sub_resource type="BoxMesh" id="mesh_bota"]
 material = SubResource("mat_bota")
 size = Vector3(0.22, 0.24, 0.4)
 
-[node name="Player" type="CharacterBody3D"]
+[sub_resource type="CapsuleShape3D" id="hurt_shape"]
+radius = 0.4
+height = 1.5
+
+[node name="Player" type="CharacterBody3D" unique_id=1913217864]
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 0.2
@@ -70,48 +70,48 @@ dash_sound = ExtResource("8_dash")
 land_sound = ExtResource("9_land")
 parry_sound = ExtResource("10_parry")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2035413281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("body_shape")
 
-[node name="Facing" type="Node3D" parent="."]
+[node name="Facing" type="Node3D" parent="." unique_id=1696983768]
 
-[node name="Visual" type="Node3D" parent="Facing"]
+[node name="Visual" type="Node3D" parent="Facing" unique_id=1772849183]
 
-[node name="Corpo" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="Corpo" type="MeshInstance3D" parent="Facing/Visual" unique_id=113223789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 mesh = SubResource("mesh_corpo")
 
-[node name="Cabeca" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="Cabeca" type="MeshInstance3D" parent="Facing/Visual" unique_id=1818991623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
 mesh = SubResource("mesh_cabeca")
 
-[node name="Bandana" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="Bandana" type="MeshInstance3D" parent="Facing/Visual" unique_id=1237210611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 mesh = SubResource("mesh_bandana")
 
-[node name="Lenco" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="Lenco" type="MeshInstance3D" parent="Facing/Visual" unique_id=230560231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.2)
 mesh = SubResource("mesh_lenco")
 
-[node name="BotaEsquerda" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="BotaEsquerda" type="MeshInstance3D" parent="Facing/Visual" unique_id=19585629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.12, -0.05)
 mesh = SubResource("mesh_bota")
 
-[node name="BotaDireita" type="MeshInstance3D" parent="Facing/Visual"]
+[node name="BotaDireita" type="MeshInstance3D" parent="Facing/Visual" unique_id=226014043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.12, -0.05)
 mesh = SubResource("mesh_bota")
 
-[node name="Hitbox" type="Node3D" parent="Facing"]
+[node name="Hitbox" type="Node3D" parent="Facing" unique_id=938091596]
 script = ExtResource("2_hitbox")
 
-[node name="Hurtbox" type="Area3D" parent="."]
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1015451568]
 script = ExtResource("3_hurtbox")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1540985074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("hurt_shape")
 
-[node name="BlobShadow" type="MeshInstance3D" parent="."]
+[node name="BlobShadow" type="MeshInstance3D" parent="." unique_id=2092184622]
 script = ExtResource("4_shadow")
 radius = 0.4
