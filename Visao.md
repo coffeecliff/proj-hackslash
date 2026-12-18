@@ -5,6 +5,8 @@
 > Cópia em Markdown do documento de visão mantido no Claude Docs
 > (<https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB>), na revisão 21.
 > Os três diagramas do original estão aqui como tabelas.
+> Decisões registradas só nesta cópia, depois da revisão 21: fechamento da fase 0
+> (17 de dezembro de 2026). Leve-as também ao original.
 
 ## Visão geral
 
@@ -23,6 +25,7 @@ Este documento é a referência obrigatória para todo asset, código, música, 
 | Mundo | Metrópole steampunk vertical: acadêmica e luxuosa no alto, industrial e brutal na base |
 | Protagonista | Garota de proporções cartoon (cabeça, mãos e botas grandes), rápida e acrobática |
 | Engine | Godot 4.8, renderer Forward+, física Jolt (configuração atual do projeto) |
+| Plataforma | PC, com suporte completo a controle |
 | Prioridade | Diversão e game feel acima de tudo; depois visão artística e design de gameplay |
 
 ## Regras de ouro
@@ -543,11 +546,11 @@ O projeto já está em Godot 4.8 com Forward+, física Jolt e D3D12 no Windows, 
 ### Configuração do projeto
 
 - Forward+ fica: ele é necessário para neblina volumétrica e glow de qualidade.
-- Meta de 60 fps travados, com física a 60 Hz. A plataforma alvo está em aberto.
+- Meta de 60 fps travados, com física a 60 Hz. Plataforma alvo: PC, com suporte completo a controle.
 - Janela base de 1920×1080, com o 3D renderizado num SubViewport de 640×360.
 - Input Map com ações nomeadas: mover, golpe\_leve, golpe\_pesado, pulo, dash, deslize, especial, aparar.
 - Camadas de física nomeadas: mundo, protagonista, inimigos, hitbox\_jogador, hitbox\_inimigo, hurtbox, zonas\_camera.
-- Versionamento: o projeto ainda não é um repositório git. Recomendação: git com Git LFS para .glb, .png, .wav e .ogg.
+- Versionamento: repositório git no GitHub, com Git LFS para modelos, texturas, imagens, áudio e fontes (lista de extensões no `.gitattributes`).
 
 ### Sistemas principais
 
@@ -618,8 +621,8 @@ Cada fase só avança quando passa pelo seu portão. As fases ainda não têm da
 
 | Fase | O que entrega | Portão para a próxima |
 | --- | --- | --- |
-| **Fase 0 · Pré-produção** (marcada como etapa atual no documento) | Documento de visão aprovado pela equipe; plataforma alvo definida; repositório git com LFS | Regras de ouro aprovadas pela equipe |
-| **Fase 1 · Protótipo de gameplay** (greybox, sem arte) | Cápsula com corrida, dash, deslize e pulo; combo leve e pesado; boneco de treino e um inimigo; hit-stop, tremor, flash e som provisórios; uma câmera fixa simples | Bater em cubos já é divertido |
+| **Fase 0 · Pré-produção** (concluída em 17 de dezembro de 2026) | Documento de visão aprovado pela equipe; plataforma alvo definida; repositório git com LFS | Regras de ouro aprovadas pela equipe |
+| **Fase 1 · Protótipo de gameplay** (greybox, sem arte; etapa atual: código pronto, falta o playtest do portão) | Cápsula com corrida, dash, deslize e pulo; combo leve e pesado; boneco de treino e um inimigo; hit-stop, tremor, flash e som provisórios; uma câmera fixa simples | Bater em cubos já é divertido |
 | **Fase 2 · Teste de arte** | Filtro retrô completo e shader retro\_base; kit modular mínimo de 10 a 15 peças; protagonista modelada, texturizada e animada; uma esquina da praça com luz bakeada e céu | Uma captura de tela que já parece o jogo final |
 | **Fase 3 · Câmera e fases** | Diretor de câmera com zonas, trilho, arena fixa e revelação; ArenaManager com ondas; greybox de um trecho com duas arenas e uma travessia | O trecho inteiro joga bem sem a câmera atrapalhar |
 | **Fase 4 · Vertical slice** | 10 a 15 minutos com arte final, arma escolhida, três inimigos e um elite ou minichefe; uma faixa de música adaptativa, HUD completo e game feel polido | Jogadores de fora acham divertido, legível e bonito |
@@ -632,23 +635,26 @@ O portão da fase 1 é o mais importante: se o combate não diverte com cubos, n
 
 O que dá para começar agora, na ordem.
 
-- [ ] Equipe lê e aprova as regras de ouro deste documento
-- [ ] Iniciar o repositório git com Git LFS
-- [ ] Configurar o Input Map e as camadas de física
-- [ ] Criar a protagonista em greybox (uma cápsula) com corrida, dash, deslize e pulo
-- [ ] Criar um boneco de treino com hurtbox, flash e tremor
-- [ ] Implementar o autoload Juice com hit-stop e tremor por trauma
-- [ ] Montar a primeira câmera fixa e uma zona de troca de câmera
-- [ ] Prototipar o SubViewport de 640×360 com o shader retro\_post
-- [ ] Escolher as duas armas que vão para o protótipo
+- [x] Equipe lê e aprova as regras de ouro deste documento
+- [x] Definir a plataforma alvo (PC, com suporte completo a controle)
+- [x] Iniciar o repositório git com Git LFS
+- [x] Configurar o Input Map e as camadas de física
+- [x] Criar a protagonista em greybox (uma cápsula) com corrida, dash, deslize e pulo
+- [x] Criar um boneco de treino com hurtbox, flash e tremor
+- [x] Implementar o autoload Juice com hit-stop e tremor por trauma
+- [x] Montar a primeira câmera fixa e uma zona de troca de câmera
+- [x] Prototipar o SubViewport de 640×360 com o shader retro\_post
+- [x] Escolher as duas armas que vão para o protótipo (lâminas-ponteiro e manoplas de pistão)
+- [ ] Playtest com controle: o portão da fase 1
+- [ ] Fechar no playtest as decisões em aberto com prazo na fase 1
 
 ## Decisões em aberto
 
-Vinte e três decisões ainda dependem da equipe, ordenadas pela fase em que precisam estar fechadas. A recomendação é só um ponto de partida; atualizem o status conforme decidirem.
+Vinte e três decisões, ordenadas pela fase em que precisam estar fechadas; a da fase 0 já foi tomada e as outras 22 ainda dependem da equipe. A recomendação é só um ponto de partida; atualizem o status conforme decidirem.
 
 | Decisão | Opções | Recomendação | Prazo | Status |
 | --- | --- | --- | --- | --- |
-| Plataforma alvo | PC (Steam), Steam Deck, consoles | PC e Steam Deck primeiro | Fase 0 | Aberta |
+| Plataforma alvo | PC (Steam), Steam Deck, consoles | PC e Steam Deck primeiro | Fase 0 | Decidida: PC, com suporte completo a controle |
 | Arma principal | Lâminas-ponteiro, manoplas de pistão, lâmina-corrente, chave ou martelo, espada a vapor | Prototipar lâminas-ponteiro e manoplas; escolher pela sensação | Fase 1 | Aberta |
 | Aparar (parry) | Sim ou não | Sim; testar no protótipo | Fase 1 | Aberta |
 | Trava de mira | Só mira suave, ou trava opcional | Só mira suave, a menos que os testes peçam trava | Fase 1 | Aberta |

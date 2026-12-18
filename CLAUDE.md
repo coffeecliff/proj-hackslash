@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projeto
 
-Hack and slash 3D steampunk em **Godot 4.8** (Forward+, física Jolt, D3D12 no Windows), feito por uma equipe brasileira: responda e escreva comentários em **pt-BR**. Identificadores de código em inglês; comentários de documentação (`##`), nomes de ações do Input Map, de nós da cena, de camadas de física, de arquivos de recurso e textos de interface em português. `.editorconfig`/`.gitattributes`: UTF-8, fim de linha LF. `.godot/` é ignorada.
+Hack and slash 3D steampunk em **Godot 4.8** (Forward+, física Jolt, D3D12 no Windows), feito por uma equipe brasileira: responda e escreva comentários em **pt-BR**. Identificadores de código em inglês; comentários de documentação (`##`), nomes de ações do Input Map, de nós da cena, de camadas de física, de arquivos de recurso e textos de interface em português. `.editorconfig`/`.gitattributes`: UTF-8, fim de linha LF. Binários de arte e áudio (`.glb`, `.blend`, imagens, `.wav`/`.ogg`/`.mp3`, fontes) vão para o Git LFS pelo `.gitattributes`; quem clona precisa do `git lfs` instalado. Arquivos `.import`, `.tscn`, `.tres` e `.svg` são texto e ficam fora do LFS. `.godot/` é ignorada.
 
 O documento de visão (regras de ouro, direção de arte, game feel, câmera, roadmap, decisões em aberto) é a referência obrigatória para todo código, asset e design: `Visao.md`, na raiz do repositório. Ele é uma cópia em Markdown do original no Claude Docs (https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB), que nem toda conta da equipe consegue abrir; leia sempre a cópia do repositório e, quando o original mudar, atualize-a. Imagens de referência em `docs/referencias/` (pasta ignorada pelo Godot via `.gdignore`). Resumo das regras inegociáveis:
 
@@ -14,7 +14,7 @@ O documento de visão (regras de ouro, direção de arte, game feel, câmera, ro
 - O vermelho saturado é exclusivo da protagonista.
 - Diversão desempata conflitos.
 
-Estado atual: **Fase 1 (protótipo de gameplay em greybox)** concluída em código; o portão da fase é um playtest humano com controle.
+Estado atual: **Fase 0 (pré-produção)** concluída: regras de ouro aprovadas, plataforma alvo PC com suporte completo a controle (todo comando precisa funcionar no controle e no teclado e mouse), repositório com Git LFS. **Fase 1 (protótipo de gameplay em greybox)** concluída em código; o portão da fase é um playtest humano com controle.
 
 `addons/godot_ai/` é um plugin MCP de terceiros (Godot AI, MIT) vendorizado, ativado como plugin de editor e que adiciona o autoload `_mcp_game_helper`. Permite que clientes MCP controlem o editor aberto (inspecionar/editar cenas, rodar o jogo, ler logs). Não o modifique como parte do trabalho no jogo.
 
