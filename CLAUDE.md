@@ -2,39 +2,58 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project
+## Projeto
 
-Godot 4.8 (Forward Plus, Jolt Physics, D3D12 on Windows) prototype of a 3D hack-and-slash in greybox ("Fase 1"). All code is GDScript; there is no build step, package manager, linter or test suite for the game code.
+Hack and slash 3D steampunk em **Godot 4.8** (Forward+, física Jolt, D3D12 no Windows), feito por uma equipe brasileira: responda e escreva comentários em **pt-BR**. Identificadores de código em inglês; comentários de documentação (`##`), nomes de ações do Input Map, de nós da cena, de camadas de física, de arquivos de recurso e textos de interface em português. `.editorconfig`/`.gitattributes`: UTF-8, fim de linha LF. `.godot/` é ignorada.
 
-- **Language convention:** identifiers are English, but doc comments (`##`), comments, input action names, physics layer names, resource file names and UI strings are Brazilian Portuguese. Keep new code consistent with that.
-- Comments often cite a "documento de visão" (vision document: Movimentação, Game feel sections). It is not in the repo; `docs/referencias/` only holds reference images (`docs/` has `.gdignore`, so Godot skips it).
-- `.editorconfig` / `.gitattributes`: UTF-8, LF line endings. `.godot/` is ignored.
+O documento de visão (regras de ouro, direção de arte, game feel, câmera, roadmap, decisões em aberto) é a referência obrigatória para todo código, asset e design: https://claude.ai/artifact/GwGCuGjZNvVm5u1FgBkpZB (Claude Docs, leia com as ferramentas de docs). Imagens de referência em `docs/referencias/` (pasta ignorada pelo Godot via `.gdignore`). Resumo das regras inegociáveis:
 
-## Running
+- Low poly moderno no padrão visual de Ultrakill, texturas pequenas com filtro nearest, filtro de tela retrô ajustável.
+- Câmera fixa/de trilho dirigida pela equipe (God of War 1–3). Nunca over-the-shoulder; o jogador não gira a câmera.
+- Game feel em primeiro lugar: todo impacto responde em imagem, som e controle.
+- O vermelho saturado é exclusivo da protagonista.
+- Diversão desempata conflitos.
 
-- Open the folder in the Godot 4.8 editor and press F5 (main scene `res://main.tscn`). Godot is not on PATH here; if a binary is available, `godot --path .` runs the game and `godot --path . --editor` opens the editor.
-- In game: `reiniciar` reloads the level, `alternar_filtro` cycles the retro filter resolution.
-- `addons/godot_ai/` is a vendored third-party MCP plugin (Godot AI, MIT), enabled as an editor plugin and adding the `_mcp_game_helper` autoload. It lets MCP clients drive a live editor (inspect/edit scenes, run the game, read logs). Don't modify it as part of game work.
+Estado atual: **Fase 1 (protótipo de gameplay em greybox)** concluída em código; o portão da fase é um playtest humano com controle.
 
-## Architecture
+`addons/godot_ai/` é um plugin MCP de terceiros (Godot AI, MIT) vendorizado, ativado como plugin de editor e que adiciona o autoload `_mcp_game_helper`. Permite que clientes MCP controlem o editor aberto (inspecionar/editar cenas, rodar o jogo, ler logs). Não o modifique como parte do trabalho no jogo.
 
-**Scene/render pipeline (`main.gd`, `main.tscn`).** `Main` instantiates the level (`levels/prototipo/greybox_arena.tscn`) inside a `SubViewport` held by a `SubViewportContainer` (`RetroScreen`) with `stretch_shrink` 3/2/1 and the `shaders/retro_post.gdshader` (color quantization + dithering). The HUD is a `CanvasLayer` outside the viewport, at native resolution. Reloading the level calls `Juice.reset()` and `AttackTokens.clear()` first, then rebinds the HUD to the node in group `player`.
+## Comandos
 
-**Autoloads (`autoload/`).**
-- `Juice`: all game feel: global hit-stop via `Engine.time_scale` (with optional slow-mo), camera trauma, FOV kick, gamepad rumble, accessibility scales. `Juice.impact(attack, attacker, target, point, color)` is the single impact recipe both player and enemies call when a hit lands.
-- `Audio`: fire-and-forget SFX on bus `Efeitos` with ±5% pitch variation.
-- `AttackTokens`: limits how many enemies may attack at once (`max_melee`); enemies `request`/`release` a token.
+Não há build, lint nem testes unitários. Validação é feita rodando o Godot. O editor nem sempre está aberto (sem ele, as ferramentas MCP `godot-ai` falham com PLUGIN_DISCONNECTED); use o executável console:
 
-**Combat is data-driven.** `AttackData` (`combat/attack_data.gd`) is a `Resource` with every number for one attack: timing (startup/active/recovery/combo window), lunge, hitbox size/offset, damage/stun/knockback/launch, and all feel parameters (hitstop, shake, trauma, sparks, rumble, sounds). Combos are linked lists via `next_light`, `next_heavy`, `next_light_after_pause`. `WeaponData` holds the chain entry points (light/heavy start, launcher from slide, air light, air heavy/slam, special). Tuning an attack means editing `.tres` files under `combat/armas/`, `combat/ataques/`, `combat/inimigos/`, not code.
+```sh
+GD="/c/Users/Meu Computador/Downloads/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe"
 
-**Hit detection.** `Hitbox` does not use `Area3D` signals: while active it runs `intersect_shape` against `Layers.HURTBOX` each frame via `sweep()`, which the owner calls only when not frozen. This makes hits register on the frame they turn on and respect local hit-stop. `Hurtbox.receive()` forwards to `get_parent().take_hit(attack, source, direction) -> bool`. Teams: 0 = player, 1 = enemies; same-team hits are ignored.
+"$GD" --headless --path . --import                 # registra class_name e mostra erros de script
+"$GD" --headless --path . --quit-after 300         # roda a cena principal por 300 quadros
+```
 
-**Characters.** `CombatBody` (`characters/combat_body.gd`, extends `CharacterBody3D`) is the base for player and enemies: team, local hit-stop (`freeze`/`tick_freeze`, which `_physics_process` must check first), flash/tint overlay materials, visual shake and squash. Required scene layout: `Facing` (rotates to face), `Facing/Visual` (meshes; shake/squash only touch this), `Facing/Hitbox`, `Hurtbox`.
-- `Player` (`characters/player/player.gd`): single-script state machine (MOVE, DASH, SLIDE, ATTACK, PARRY, HURT, DEAD), deliberately kept in one file while the prototype changes. The input buffer is read even during hit-stop. Movement params are `@export`ed for in-inspector tuning; jump velocity/gravity derive from `jump_height` and `time_to_apex`. Emits `health_changed`, `energy_changed`, `weapon_changed`, `damaged`, `died` for the HUD/Main.
-- `Enemy` (`characters/enemies/enemy.gd`): state machine (IDLE, CHASE, CIRCLE, TELEGRAPH, ATTACK, RECOVER, HITSTUN, STUNNED, DEAD). Attacks are always telegraphed with a cyan tint. Stun meter, super armor (broken by attacks with stun ≥ `HEAVY_STUN`), wall bounce, parry reaction. `training_dummy.tscn` is the same script with `ai_enabled = false` and `immortal = true`.
+No jogo: `reiniciar` (R) recarrega a fase, `alternar_filtro` (F1) alterna a resolução do filtro retrô (640×360, 960×540, nativa sem filtro).
 
-**Physics layers.** Use the named constants in `combat/layers.gd` (`Layers.MUNDO`, `PROTAGONISTA`, `INIMIGOS`, `HITBOX_JOGADOR`, `HITBOX_INIMIGO`, `HURTBOX`, `ZONAS_CAMERA`), which mirror the layer names in `project.godot`. Scripts set their own layers/masks in `_ready()`.
+Playtest automatizado: `--script` compila o script antes dos autoloads existirem, então referências a `Juice`/`Audio`/`AttackTokens` (inclusive indiretas, via `Player`/`Enemy`) dão "Identifier not found". Use um boot mínimo `extends SceneTree` que, em `_initialize`, faz `load()` de um script de nó com o teste e o adiciona ao `root`; rode com `--fixed-fps 60` e injete comandos com `Input.action_press/release` aguardando `get_tree().physics_frame`. Para capturas, rode sem `--headless` e salve `get_viewport().get_texture().get_image()` depois de `RenderingServer.frame_post_draw`. Mantenha esses scripts fora do projeto (scratchpad).
 
-**Camera.** The player never rotates the camera. `CameraRig` is the only real `Camera3D`; `VirtualCamera` nodes (`@tool`, previewable in the editor) are authored shots that are never current. `CameraZone` areas (group `camera_zones`) select the highest-`priority` virtual camera containing the player, else `default_camera`; the rig blends between shots and applies `Juice` shake via `h_offset`/`v_offset`/roll, in real time so it continues during global hit-stop.
+## Arquitetura
 
-**Groups used for lookup:** `player`, `enemies`, `camera_zones`. The level script (`greybox_arena.gd`) triggers slow-mo when the last non-immortal enemy within `GROUP_RADIUS` dies.
+**Cena principal** (`main.tscn`/`main.gd`): o 3D roda num `SubViewport` 640×360 dentro de um `SubViewportContainer` (`RetroScreen`, `stretch_shrink` 3/2/1, filtro nearest + shader `shaders/retro_post.gdshader`: compressão de cor e dithering Bayer). O HUD (`ui/hud.gd`, construído em código) fica num `CanvasLayer` em resolução nativa. `main.gd` instancia a fase (`levels/prototipo/greybox_arena.tscn`) dentro do SubViewport, liga o HUD à protagonista (grupo `player`) e recarrega a fase ao morrer/reiniciar, chamando antes `Juice.reset()` e `AttackTokens.clear()`. Nós 3D (partículas, sons posicionais) precisam ser adicionados dentro do mundo do SubViewport — por isso o código usa `target.get_parent()`, nunca `get_tree().current_scene`.
+
+**Autoloads** (`autoload/`): `Juice` (hit-stop local e global via `Engine.time_scale`, trauma de câmera com tremor = trauma², empurrão de FOV, câmera lenta, vibração, escalas de acessibilidade; `Juice.impact(attack, attacker, target, point, color)` é a receita completa de impacto, chamada tanto pela protagonista quanto pelos inimigos), `Audio` (efeitos com ±5% de tom, barramento `Efeitos`), `AttackTokens` (no máximo `max_melee` = 2 inimigos atacando ao mesmo tempo; `request`/`release`). `_mcp_game_helper` é do plugin godot-ai.
+
+**Combate orientado a dados**: todo número de golpe vive em `AttackData` (`combat/attack_data.gd`): tempos (startup/active/recovery/janela de combo), avanço, tamanho/offset da hitbox, dano/stun/knockback/lançamento e todos os parâmetros de feel (hitstop, tremor, trauma, faíscas, vibração, sons). Ajustar um golpe é editar o `.tres` (`combat/armas/`, `combat/ataques/`, `combat/inimigos/`), não código. `WeaponData` aponta os inícios de cadeia (leve, pesado, lançador, aéreo, batida no chão, especial); as sequências seguem pelos campos `next_light`, `next_heavy` e `next_light_after_pause` de cada golpe. As armas (`combat/armas/*.tres`) guardam os golpes como sub-recursos; o especial é compartilhado (`combat/ataques/especial_vapor.tres`).
+
+**Hitbox/Hurtbox**: `Hitbox` não usa sinais de Area3D; faz `intersect_shape` contra `Layers.HURTBOX` a cada quadro ativo, chamado pelo dono via `sweep()` só quando não está congelado — assim respeita o hit-stop do dono e acerta no quadro em que liga. `Hurtbox.receive()` chama `take_hit(attack, source, direction) -> bool` no nó pai. Times: 0 protagonista, 1 inimigos; golpes do mesmo time são ignorados. Camadas de física nomeadas em `combat/layers.gd` (`MUNDO`, `PROTAGONISTA`, `INIMIGOS`, `HITBOX_JOGADOR`, `HITBOX_INIMIGO`, `HURTBOX`, `ZONAS_CAMERA`, espelham `project.godot`); cada script define suas camadas/máscaras em `_ready()`.
+
+**Personagens**: `CombatBody` (`characters/combat_body.gd`, estende `CharacterBody3D`) é a base de `Player` e `Enemy`: time, hit-stop local (`freeze`/`tick_freeze`, que `_physics_process` deve checar primeiro), flash e tint via `material_overlay`, tremor e squash só no nó `Visual`. Estrutura de cena exigida: `Facing` (gira para a frente; usar `face_direction`, que grava rotação **global** porque instâncias podem estar giradas na fase), `Facing/Visual`, `Facing/Hitbox`, `Hurtbox`.
+- `Player` (`characters/player/player.gd`): máquina de estados num só script (MOVE, DASH, SLIDE, ATTACK, PARRY, HURT, DEAD), mantida assim de propósito enquanto o protótipo muda. Buffer de comando lido antes do hit-stop (comandos nunca se perdem durante a pausa) e "controle estável" na troca de câmera (a base de movimento só se atualiza quando o analógico solta ou muda bastante). Parâmetros de movimento são `@export` para ajuste no inspetor; velocidade de pulo e gravidade derivam de `jump_height` e `time_to_apex`. Emite `health_changed`, `energy_changed`, `weapon_changed`, `damaged`, `died` para HUD/Main.
+- `Enemy` (`characters/enemies/enemy.gd`): máquina de estados (IDLE, CHASE, CIRCLE, TELEGRAPH, ATTACK, RECOVER, HITSTUN, STUNNED, DEAD). Ataques sempre telegrafados com tint ciano. Medidor de stun, super armor (quebrada por golpes com stun ≥ `HEAVY_STUN`), ricochete na parede, reação a aparar. Serve também de boneco de treino (`training_dummy.tscn`: `ai_enabled = false`, `immortal = true`).
+
+**Câmera dirigida** (`camera/`): `VirtualCamera` (`@tool`, estende `Camera3D` para usar o Preview do editor, nunca fica current) é um plano com pesos de acompanhamento e giro; `CameraZone` (Area3D, grupo `camera_zones`) ativa um plano; `CameraRig` é a única câmera real, escolhe a zona de maior prioridade que contém a protagonista (senão `default_camera`), mistura planos e aplica tremor por `h_offset`/`v_offset`/roll (oscila sem sair do lugar), em tempo real para continuar durante o hit-stop global.
+
+**Grupos usados para busca**: `player`, `enemies`, `camera_zones`. O script da fase (`greybox_arena.gd`) dispara câmera lenta quando morre o último inimigo não imortal dentro de `GROUP_RADIUS`.
+
+## Armadilhas ao editar cenas à mão
+
+- `Transform3D(...)` no `.tscn` serializa o basis **por linhas**: `x.x, y.x, z.x, x.y, y.y, z.y, x.z, y.z, z.z, origem`.
+- Propriedades exportadas do tipo nó (`default_camera`, `camera`) exigem `node_paths=PackedStringArray("...")` no cabeçalho do nó; sem isso ficam nulas sem erro.
+- Arrays tipados de recursos customizados: `Array[ExtResource("<id do script>")]([...])`.
+- A fase `levels/prototipo/greybox_arena.tscn`, os `.tres` de golpes e os sons/textura em `assets/` foram gerados por scripts Python que não estão no repositório; edite os arquivos diretamente (ou pelo editor).
