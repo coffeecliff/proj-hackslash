@@ -7,6 +7,9 @@ enum Kind { GROUND, AIR, LAUNCHER, SLAM, SPECIAL }
 
 @export var display_name := "Golpe"
 @export var kind := Kind.GROUND
+## Animação da protagonista na biblioteca dela. Vazio usa a padrão do tipo de golpe. Os
+## marcadores "ativo" e "recuperacao" da animação são esticados até startup e active daqui.
+@export var animation := &""
 
 @export_group("Tempo (s)")
 @export var startup := 0.07

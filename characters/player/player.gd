@@ -93,6 +93,7 @@ var gravity: float:
 		return 2.0 * jump_height / (time_to_apex * time_to_apex)
 
 @onready var _collision: CollisionShape3D = $CollisionShape3D
+@onready var _animator: PlayerAnimator = $Facing/Visual/Animacao
 
 var _attack: AttackData
 var _last_attack: AttackData
@@ -171,6 +172,8 @@ func _physics_process(delta: float) -> void:
 		_coyote_left -= delta
 	if global_position.y < -20.0 and state != State.DEAD:
 		_fall_out()
+	# Fora do hit-stop: congelada, a protagonista segura a pose de impacto.
+	_animator.tick(delta)
 
 
 func is_alive() -> bool:
@@ -232,7 +235,7 @@ func _state_slide(delta: float) -> void:
 	velocity.x = _move_dir.x * speed
 	velocity.z = _move_dir.z * speed
 	_apply_gravity(delta)
-	squash(Vector3(1.2, 0.55, 1.3))
+	squash(Vector3(1.1, 0.85, 1.15))
 	var can_stand := _can_stand()
 	if can_stand and (_peek(&"golpe_leve") or _peek(&"golpe_pesado")):
 		_try_attack(false)
@@ -341,10 +344,12 @@ func _try_actions() -> void:
 
 
 func _try_jump() -> bool:
+	var double_jump := false
 	if is_on_floor() or _coyote_left > 0.0:
 		_coyote_left = 0.0
 	elif _jumps_left > 0:
 		_jumps_left -= 1
+		double_jump = true
 	else:
 		return false
 	_clear_buffer()
@@ -352,6 +357,7 @@ func _try_jump() -> bool:
 	velocity.y = jump_velocity
 	_jump_rising = true
 	squash(Vector3(0.8, 1.25, 0.8))
+	_animator.jump(double_jump)
 	Audio.play(jump_sound, -8.0)
 	return true
 
@@ -493,7 +499,7 @@ func _parry_success(source: Node3D) -> void:
 
 func _die() -> void:
 	_change_state(State.DEAD)
-	squash(Vector3(1.4, 0.3, 1.4))
+	squash(Vector3(1.2, 0.8, 1.2))
 	Juice.hitstop_global(0.15, 1.0, 0.25)
 	died.emit()
 

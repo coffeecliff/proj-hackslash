@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://cupy6700heogd" path="res://assets/audio/sfx/parry.wav" id="10_parry"]
 [ext_resource type="Script" uid="uid://dwevr61b1xykv" path="res://combat/weapon_data.gd" id="11_weapon"]
 [ext_resource type="PackedScene" uid="uid://bms2ul4inacsy" path="res://characters/player/protag.glb" id="12_protag"]
+[ext_resource type="Script" path="res://characters/player/player_animator.gd" id="13_animator"]
+[ext_resource type="AnimationLibrary" path="res://characters/player/animacoes/protagonista.tres" id="14_animacoes"]
 
 [sub_resource type="CapsuleShape3D" id="body_shape"]
 resource_local_to_scene = true
@@ -62,6 +64,15 @@ shape = SubResource("body_shape")
 [node name="Modelo" parent="Facing/Visual" instance=ExtResource("12_protag")]
 transform = Transform3D(-0.16, 0, 0, 0, 0.16, 0, 0, 0, -0.16, 0, 0, 0)
 
+[node name="Animacao" type="AnimationPlayer" parent="Facing/Visual" node_paths=PackedStringArray("right_hand", "left_hand")]
+root_node = NodePath("../Modelo")
+libraries = {
+&"": ExtResource("14_animacoes")
+}
+script = ExtResource("13_animator")
+right_hand = NodePath("../Modelo/Armature/Skeleton3D/MaoDireita")
+left_hand = NodePath("../Modelo/Armature/Skeleton3D/MaoEsquerda")
+
 [node name="Hitbox" type="Node3D" parent="Facing" unique_id=938091596]
 script = ExtResource("2_hitbox")
 
@@ -93,5 +104,13 @@ surface_material_override/0 = SubResource("mat_cabelo")
 
 [node name="head" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="5"]
 surface_material_override/0 = SubResource("mat_pele")
+
+[node name="MaoDireita" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D"]
+bone_name = "Bone.hand.R"
+bone_idx = 8
+
+[node name="MaoEsquerda" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D"]
+bone_name = "Bone.hand.L"
+bone_idx = 4
 
 [editable path="Facing/Visual/Modelo"]

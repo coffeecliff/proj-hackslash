@@ -8,6 +8,7 @@
 script = ExtResource("1_attack")
 display_name = "Rajada de vapor (especial)"
 kind = 4
+animation = &"especial"
 startup = 0.15
 active = 0.15
 recovery = 0.35

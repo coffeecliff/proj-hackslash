@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_latao"]
+albedo_color = Color(0.86, 0.66, 0.28, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_ferro"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+metallic = 0.5
+
+[sub_resource type="BoxMesh" id="mesh_lamina"]
+material = SubResource("mat_latao")
+size = Vector3(0.045, 0.36, 0.012)
+
+[sub_resource type="PrismMesh" id="mesh_ponta"]
+material = SubResource("mat_latao")
+size = Vector3(0.045, 0.1, 0.012)
+
+[sub_resource type="TorusMesh" id="mesh_anel"]
+material = SubResource("mat_latao")
+inner_radius = 0.022
+outer_radius = 0.042
+rings = 8
+ring_segments = 4
+
+[sub_resource type="BoxMesh" id="mesh_guarda"]
+material = SubResource("mat_ferro")
+size = Vector3(0.11, 0.025, 0.03)
+
+[node name="LaminaPonteiro" type="Node3D"]
+
+[node name="Guarda" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("mesh_guarda")
+
+[node name="Anel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.14, 0)
+mesh = SubResource("mesh_anel")
+
+[node name="Lamina" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("mesh_lamina")
+
+[node name="Ponta" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+mesh = SubResource("mesh_ponta")

@@ -8,11 +8,13 @@
 [ext_resource type="AudioStream" uid="uid://dfjbrhdu186dn" path="res://assets/audio/sfx/swing_heavy.wav" id="6_swing_heavy"]
 [ext_resource type="Script" uid="uid://dwevr61b1xykv" path="res://combat/weapon_data.gd" id="90_weapon"]
 [ext_resource type="Resource" path="res://combat/ataques/especial_vapor.tres" id="91_special"]
+[ext_resource type="PackedScene" path="res://combat/armas/modelos/lamina_ponteiro.tscn" id="92_hand_model"]
 
 [sub_resource type="Resource" id="SL"]
 script = ExtResource("1_attack")
 display_name = "Batida no chão"
 kind = 3
+animation = &"batida_chao"
 startup = 0.12
 active = 0.12
 recovery = 0.25
@@ -44,6 +46,7 @@ hit_sound = ExtResource("4_slam")
 script = ExtResource("1_attack")
 display_name = "Aéreo final (finalizador)"
 kind = 1
+animation = &"aereo_corte_3"
 startup = 0.08
 active = 0.1
 recovery = 0.25
@@ -75,6 +78,7 @@ hit_sound = ExtResource("2_hit_heavy")
 script = ExtResource("1_attack")
 display_name = "Aéreo 2"
 kind = 1
+animation = &"aereo_corte_2"
 startup = 0.05
 recovery = 0.16
 next_light = SubResource("A3")
@@ -90,6 +94,7 @@ hit_sound = ExtResource("3_hit_light")
 script = ExtResource("1_attack")
 display_name = "Aéreo 1"
 kind = 1
+animation = &"aereo_corte_1"
 startup = 0.05
 recovery = 0.16
 next_light = SubResource("A2")
@@ -104,6 +109,7 @@ hit_sound = ExtResource("3_hit_light")
 [sub_resource type="Resource" id="H2"]
 script = ExtResource("1_attack")
 display_name = "Martelo de ponteiros (finalizador)"
+animation = &"pesado_duplo"
 startup = 0.18
 active = 0.1
 recovery = 0.35
@@ -133,6 +139,7 @@ hit_sound = ExtResource("2_hit_heavy")
 [sub_resource type="Resource" id="H1"]
 script = ExtResource("1_attack")
 display_name = "Pesado 1"
+animation = &"pesado_duplo"
 startup = 0.15
 active = 0.1
 recovery = 0.3
@@ -162,6 +169,7 @@ hit_sound = ExtResource("2_hit_heavy")
 script = ExtResource("1_attack")
 display_name = "Lançador"
 kind = 2
+animation = &"lancador"
 startup = 0.05
 active = 0.1
 recovery = 0.25
@@ -190,6 +198,7 @@ hit_sound = ExtResource("2_hit_heavy")
 [sub_resource type="Resource" id="X1"]
 script = ExtResource("1_attack")
 display_name = "Giro do ponteiro (finalizador)"
+animation = &"giro"
 startup = 0.1
 active = 0.14
 recovery = 0.32
@@ -220,6 +229,7 @@ hit_sound = ExtResource("2_hit_heavy")
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_attack")
 display_name = "Tesoura (finalizador)"
+animation = &"tesoura"
 startup = 0.1
 active = 0.1
 recovery = 0.32
@@ -248,6 +258,7 @@ hit_sound = ExtResource("2_hit_heavy")
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_attack")
 display_name = "Ponteiro 3"
+animation = &"corte_3"
 next_light = SubResource("L4")
 lunge_distance = 0.7
 damage = 9.0
@@ -257,6 +268,7 @@ hit_sound = ExtResource("3_hit_light")
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_attack")
 display_name = "Ponteiro 2"
+animation = &"corte_2"
 next_light = SubResource("L3")
 next_heavy = SubResource("X1")
 lunge_distance = 0.7
@@ -266,6 +278,7 @@ hit_sound = ExtResource("3_hit_light")
 [sub_resource type="Resource" id="P2"]
 script = ExtResource("1_attack")
 display_name = "Estocada lançadora (finalizador)"
+animation = &"lancador"
 startup = 0.1
 active = 0.1
 recovery = 0.3
@@ -293,6 +306,7 @@ hit_sound = ExtResource("2_hit_heavy")
 [sub_resource type="Resource" id="P1"]
 script = ExtResource("1_attack")
 display_name = "Estocada"
+animation = &"estocada"
 startup = 0.09
 recovery = 0.2
 next_light = SubResource("P2")
@@ -310,6 +324,7 @@ hit_sound = ExtResource("3_hit_light")
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_attack")
 display_name = "Ponteiro 1"
+animation = &"corte_1"
 next_light = SubResource("L2")
 next_light_after_pause = SubResource("P1")
 lunge_distance = 0.7
@@ -319,6 +334,7 @@ hit_sound = ExtResource("3_hit_light")
 [resource]
 script = ExtResource("90_weapon")
 display_name = "Lâminas-ponteiro"
+hand_model = ExtResource("92_hand_model")
 light_start = SubResource("L1")
 heavy_start = SubResource("H1")
 launcher = SubResource("LA")

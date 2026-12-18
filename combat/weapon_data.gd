@@ -4,6 +4,8 @@ extends Resource
 ## campos next_* de cada AttackData.
 
 @export var display_name := "Arma"
+## Modelo preso a cada mão da protagonista. +Y aponta para a frente da mão, em metros.
+@export var hand_model: PackedScene
 @export var light_start: AttackData
 @export var heavy_start: AttackData
 ## Golpe que sai do deslize.
