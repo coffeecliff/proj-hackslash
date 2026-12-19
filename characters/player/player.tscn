@@ -12,31 +12,13 @@
 [ext_resource type="AudioStream" uid="uid://cupy6700heogd" path="res://assets/audio/sfx/parry.wav" id="10_parry"]
 [ext_resource type="Script" uid="uid://dwevr61b1xykv" path="res://combat/weapon_data.gd" id="11_weapon"]
 [ext_resource type="PackedScene" uid="uid://bms2ul4inacsy" path="res://characters/player/protag.glb" id="12_protag"]
-[ext_resource type="Script" path="res://characters/player/player_animator.gd" id="13_animator"]
-[ext_resource type="AnimationLibrary" path="res://characters/player/animacoes/protagonista.tres" id="14_animacoes"]
+[ext_resource type="Script" uid="uid://djj0ul6qe3cu" path="res://characters/player/player_animator.gd" id="13_animator"]
+[ext_resource type="AnimationLibrary" uid="uid://b6yxkvaledido" path="res://characters/player/animacoes/protagonista.tres" id="14_animacoes"]
 
 [sub_resource type="CapsuleShape3D" id="body_shape"]
 resource_local_to_scene = true
 radius = 0.35
 height = 1.5
-
-[sub_resource type="StandardMaterial3D" id="mat_cinto"]
-albedo_color = Color(0.3, 0.18, 0.1, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_corpo"]
-albedo_color = Color(0.16, 0.13, 0.12, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_lenco"]
-albedo_color = Color(0.95, 0.06, 0.08, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_capa"]
-albedo_color = Color(0.16, 0.22, 0.42, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_cabelo"]
-albedo_color = Color(0.06, 0.06, 0.08, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_pele"]
-albedo_color = Color(0.95, 0.78, 0.66, 1)
 
 [sub_resource type="CapsuleShape3D" id="hurt_shape"]
 radius = 0.4
@@ -61,14 +43,33 @@ shape = SubResource("body_shape")
 
 [node name="Visual" type="Node3D" parent="Facing" unique_id=1772849183]
 
-[node name="Modelo" parent="Facing/Visual" instance=ExtResource("12_protag")]
+[node name="Modelo" parent="Facing/Visual" unique_id=860602710 instance=ExtResource("12_protag")]
 transform = Transform3D(-0.16, 0, 0, 0, 0.16, 0, 0, 0, -0.16, 0, 0, 0)
 
-[node name="Animacao" type="AnimationPlayer" parent="Facing/Visual" node_paths=PackedStringArray("right_hand", "left_hand")]
+[node name="Skeleton3D" parent="Facing/Visual/Modelo/Armature" parent_id_path=PackedInt32Array(860602710, 1161663776) index="0" unique_id=1459668273]
+bones/0/rotation = Quaternion(-0.006517, -0.7070767, 0.006517023, 0.7070767)
+bones/6/rotation = Quaternion(0.059147213, -0.0006617464, 0.0086320555, 0.9982118)
+bones/7/rotation = Quaternion(7.456277e-09, 7.4197337e-09, 0.04350802, 0.9990531)
+bones/8/rotation = Quaternion(-0.80459005, 0.09310926, 0.14451869, 0.5684013)
+bones/9/rotation = Quaternion(-0.3123669, 0.12462928, -0.11297009, 0.93495035)
+bones/10/rotation = Quaternion(-0.008517547, 0.0021506592, -0.048773903, 0.99877125)
+bones/11/rotation = Quaternion(8.0095524e-05, -5.919719e-08, -0.010468607, 0.9999452)
+bones/13/rotation = Quaternion(-0.14451852, 0.5684012, 0.8045901, 0.09310932)
+bones/14/rotation = Quaternion(-0.31236678, -0.12462918, 0.11297009, 0.9349504)
+bones/15/rotation = Quaternion(-0.0085174795, -0.0021507146, 0.048773922, 0.9987712)
+bones/16/rotation = Quaternion(8.01559e-05, 2.552406e-07, 0.010468564, 0.9999452)
+
+[node name="MaoDireita" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="6" unique_id=453159753]
+bone_name = "Bone.hand.R"
+bone_idx = 8
+
+[node name="MaoEsquerda" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="7" unique_id=913721960]
+bone_name = "Bone.hand.L"
+bone_idx = 4
+
+[node name="Animacao" type="AnimationPlayer" parent="Facing/Visual" unique_id=1345991883 node_paths=PackedStringArray("right_hand", "left_hand")]
 root_node = NodePath("../Modelo")
-libraries = {
-&"": ExtResource("14_animacoes")
-}
+libraries/ = ExtResource("14_animacoes")
 script = ExtResource("13_animator")
 right_hand = NodePath("../Modelo/Armature/Skeleton3D/MaoDireita")
 left_hand = NodePath("../Modelo/Armature/Skeleton3D/MaoEsquerda")
@@ -86,31 +87,5 @@ shape = SubResource("hurt_shape")
 [node name="BlobShadow" type="MeshInstance3D" parent="." unique_id=2092184622]
 script = ExtResource("4_shadow")
 radius = 0.4
-
-[node name="belt" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="0"]
-surface_material_override/0 = SubResource("mat_cinto")
-
-[node name="body" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="1"]
-surface_material_override/0 = SubResource("mat_corpo")
-
-[node name="bow" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="2"]
-surface_material_override/0 = SubResource("mat_lenco")
-
-[node name="coat" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="3"]
-surface_material_override/0 = SubResource("mat_capa")
-
-[node name="hair" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="4"]
-surface_material_override/0 = SubResource("mat_cabelo")
-
-[node name="head" parent="Facing/Visual/Modelo/Armature/Skeleton3D" index="5"]
-surface_material_override/0 = SubResource("mat_pele")
-
-[node name="MaoDireita" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D"]
-bone_name = "Bone.hand.R"
-bone_idx = 8
-
-[node name="MaoEsquerda" type="BoneAttachment3D" parent="Facing/Visual/Modelo/Armature/Skeleton3D"]
-bone_name = "Bone.hand.L"
-bone_idx = 4
 
 [editable path="Facing/Visual/Modelo"]
